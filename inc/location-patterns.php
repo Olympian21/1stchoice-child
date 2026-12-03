@@ -738,9 +738,10 @@ function firstchoice_location_data() {
 
 	$cities['earth-city'] = array(
 		'city'         => 'Earth City',
-		'gallery'      => array(
-			 array( 'file' => 'pdf-03.webp', 'alt' => 'Completed roof replacement on a home with a detached garage' ),
-			 array( 'file' => 'pdf-02.webp', 'alt' => 'Overhead view of a newly installed architectural shingle roof' ),
+		// Commercial page: no photos section, so the hero carries its own image.
+		'hero'         => array(
+			'file' => 'commercial-metal-roof.webp',
+			'alt'  => 'Standing seam metal roof on a commercial building, installed by 1st Choice Roofing and Construction',
 		),
 		'group'         => 'North &amp; Northwest St. Louis County',
 		'slug'         => 'earth-city',
@@ -797,7 +798,7 @@ function firstchoice_location_data() {
 		'cta_button'   => 'Request a Free Commercial Roof Inspection',
 		'testimonial_cite' => '[Company/Property], Earth City, MO',
 		'region'       => 'Serving Earth City and St. Louis County businesses',
-		'order'        => $services_first,
+		'order'        => array_values( array_diff( $services_first, array( 'gallery' ) ) ),
 	);
 
 	$cities['ellisville'] = array(
@@ -2350,7 +2351,9 @@ function firstchoice_location_hero( $data, $company ) {
 	// The first gallery photo doubles as the hero image. It is rendered as a
 	// real image block rather than an inline background so the markup stays
 	// valid in the editor, and sits behind the copy under a dark scrim.
-	$hero  = ! empty( $data['gallery'] ) ? $data['gallery'][0] : null;
+	$hero  = ! empty( $data['hero'] )
+		? $data['hero']
+		: ( ! empty( $data['gallery'] ) ? $data['gallery'][0] : null );
 	$class = $hero ? 'location-hero has-hero-photo' : 'location-hero';
 
 	ob_start();
